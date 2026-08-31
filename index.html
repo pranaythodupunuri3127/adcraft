@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PharmaShield AI — Medication Safety & Verification Platform</title>
+<meta name="description" content="AI-powered medication safety, drug interaction checking, and fake medicine verification." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<nav class="topnav">
+  <div class="container">
+    <div class="brand" role="button" data-nav="home">
+      <span class="brand-mark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="white" opacity=".95"/><path d="M9 12l2 2 4-4" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      PharmaShield <span style="color:var(--blue)">AI</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="search">Medicine Search</button>
+      <button data-nav="interactions">Interaction Checker</button>
+      <button data-nav="verify">Verification</button>
+      <button data-nav="chatbot">AI Assistant</button>
+      <button data-nav="dashboard">Dashboard</button>
+      <button data-nav="about">About</button>
+      <button data-nav="contact">Contact</button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" data-nav="auth" data-auth-tab="login">Log in</button>
+      <button class="btn btn-primary btn-sm" data-nav="auth" data-auth-tab="register">Get started</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="toastStack" class="toast-stack"></div>
+
+<!-- ============================= HOME ============================= -->
+<main id="page-home" class="page-view active">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> AI-Verified Medication Safety</span>
+        <h1>Your AI partner for <span class="accent">safe medicines</span></h1>
+        <p class="lead">Check drug interactions, verify medicine authenticity, and get clear, doctor-reviewed medicine information — all in one premium healthcare platform.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="search">🔍 Check Medicine</button>
+          <button class="btn btn-ghost" data-nav="verify">🛡️ Verify Medicine</button>
+        </div>
+        <div class="hero-trust">
+          <div><strong id="statMeds">12,400+</strong>Medicines indexed</div>
+          <div><strong id="statInteractions">38,900+</strong>Interactions mapped</div>
+          <div><strong id="statUsers">64,200+</strong>People protected</div>
+        </div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-card-head">
+          <span>Live interaction demo</span>
+          <div class="flex items-center gap-8"><span class="pulse-dot"></span><span class="text-sm text-muted">Analyzing</span></div>
+        </div>
+        <div class="demo-pill-row">
+          <span class="demo-pill">💊 Warfarin</span>
+          <span class="demo-pill">+</span>
+          <span class="demo-pill">💊 Ibuprofen</span>
+        </div>
+        <div class="demo-result">
+          <div class="gauge" id="heroGauge"></div>
+          <div>
+            <strong style="color:var(--red)">Life-threatening interaction</strong>
+            <p>NSAIDs raise free Warfarin levels and irritate the gut lining — combined bleeding risk is severe. See the Interaction Checker for the full clinical breakdown.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature cards -->
+  <section class="page-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Platform</span>
+        <h2>Everything a pharmacy team needs, in one place</h2>
+        <p>Six AI-assisted modules built around two problems: taking medicines safely, and knowing they're genuine.</p>
+      </div>
+      <div class="grid grid-3" id="featureGrid"></div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section class="page-section bg-tint">
+    <div class="container">
+      <div class="grid grid-4">
+        <div class="stat-block"><div class="stat-num" data-count="12400">0</div><div class="stat-label">Medicines database</div></div>
+        <div class="stat-block"><div class="stat-num" data-count="38900">0</div><div class="stat-label">Drug interactions mapped</div></div>
+        <div class="stat-block"><div class="stat-num" data-count="9100">0</div><div class="stat-label">Medicines verified</div></div>
+        <div class="stat-block"><div class="stat-num" data-count="64200">0</div><div class="stat-label">Registered users</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="page-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Trusted by</span>
+        <h2>What pharmacists and patients say</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card card-pad testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"The interaction checker caught a Warfarin–Ibuprofen combination our system had missed. It's now part of our daily counseling workflow."</p>
+          <div class="testimonial-who"><div class="avatar">RS</div><div><div class="fw-700 text-sm">Dr. Rina Shah</div><div class="text-sm text-muted">Clinical Pharmacist</div></div></div>
+        </div>
+        <div class="card card-pad testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"I scan every batch before it reaches the shelf. The counterfeit risk score gives me a second layer of confidence beyond the manufacturer seal."</p>
+          <div class="testimonial-who"><div class="avatar">AK</div><div><div class="fw-700 text-sm">Arjun Kapoor</div><div class="text-sm text-muted">Pharmacy Owner</div></div></div>
+        </div>
+        <div class="card card-pad testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"As a caregiver managing five medicines for my father, the reminder and allergy checker have genuinely prevented mistakes."</p>
+          <div class="testimonial-who"><div class="avatar">ML</div><div><div class="fw-700 text-sm">Meera Lal</div><div class="text-sm text-muted">Caregiver</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="page-section bg-gray-tint">
+    <div class="container" style="max-width:800px">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="card card-pad" style="background:linear-gradient(120deg,var(--blue),#2f63f0); color:#fff; text-align:center; padding:56px 32px;">
+        <h2 style="color:#fff; margin-bottom:12px;">Start checking medicines safely today</h2>
+        <p style="color:#dbe6ff; margin-bottom:26px;">Free to use for patients. Built for pharmacists, verified by pharmacology data.</p>
+        <button class="btn" style="background:#fff; color:var(--blue);" data-nav="auth" data-auth-tab="register">Create free account</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= ABOUT ============================= -->
+<main id="page-about" class="page-view">
+  <section class="page-section">
+    <div class="container" style="max-width:820px">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">About</span>
+        <h2>Built to close two dangerous gaps in medicine safety</h2>
+        <p>PharmaShield AI combines a pharmacology-reviewed medicine database with AI-assisted interaction analysis and counterfeit detection, so patients and pharmacists get the same safety signal a hospital pharmacy team would rely on.</p>
+      </div>
+      <div class="grid grid-2 mb-32">
+        <div class="card card-pad">
+          <h3 class="mb-8">Our mission</h3>
+          <p class="text-muted text-sm">Every year, preventable adverse drug interactions and counterfeit medicines cause harm that better information could stop. We built PharmaShield AI to put that information directly in patients' and pharmacists' hands, in seconds.</p>
+        </div>
+        <div class="card card-pad">
+          <h3 class="mb-8">How the AI works</h3>
+          <p class="text-muted text-sm">Our models cross-reference a structured drug-interaction dataset and manufacturer registration records, then explain each result in plain language — severity, mechanism, and what to do next — instead of a black-box score.</p>
+        </div>
+      </div>
+      <div class="card card-pad" style="border-left:4px solid var(--blue);">
+        <p class="text-sm"><strong>Educational disclaimer:</strong> PharmaShield AI provides educational information only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a licensed physician or pharmacist before making medication decisions.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= CONTACT ============================= -->
+<main id="page-contact" class="page-view">
+  <section class="page-section">
+    <div class="container" style="max-width:560px">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">Contact</span>
+        <h2>Talk to our team</h2>
+        <p>Questions, partnership inquiries, or a fake medicine to report — we read everything.</p>
+      </div>
+      <form class="card card-pad" id="contactForm">
+        <div class="field"><label>Full name</label><input class="input" required placeholder="Your name" /></div>
+        <div class="field"><label>Email</label><input class="input" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label>Message</label><textarea class="input" required placeholder="How can we help?"></textarea></div>
+        <button class="btn btn-primary btn-block" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= AUTH ============================= -->
+<main id="page-auth" class="page-view">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button data-authtab="login" class="active">Log in</button>
+        <button data-authtab="register">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="authLogin">
+        <div class="field">
+          <label>Log in as</label>
+          <div class="role-pick">
+            <button type="button" class="tag-chip selected role-btn" data-role="user">Patient</button>
+            <button type="button" class="tag-chip role-btn" data-role="pharmacist">Pharmacist</button>
+            <button type="button" class="tag-chip role-btn" data-role="admin">Admin</button>
+          </div>
+        </div>
+        <div class="field"><label>Email</label><input class="input" type="email" placeholder="you@example.com" /></div>
+        <div class="field">
+          <label>Password</label>
+          <input class="input" type="password" placeholder="••••••••" />
+          <div class="hint"><a href="#" data-nav="auth" data-auth-tab="forgot" style="color:var(--blue); font-weight:600;">Forgot password?</a></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+        <div class="divider-or">or continue with</div>
+        <button class="btn btn-ghost btn-block">Continue with Google</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="authRegister" class="hidden">
+        <div class="field"><label>Full name</label><input class="input" placeholder="Your name" /></div>
+        <div class="field"><label>Email</label><input class="input" type="email" placeholder="you@example.com" /></div>
+        <div class="field"><label>Password</label><input class="input" type="password" placeholder="Create a strong password" /></div>
+        <button class="btn btn-primary btn-block" id="registerBtn">Create account</button>
+        <p class="text-sm text-muted mt-16" style="text-align:center">We'll send a one-time code to verify your email.</p>
+      </div>
+
+      <!-- FORGOT -->
+      <div id="authForgot" class="hidden">
+        <h3 class="mb-8">Reset your password</h3>
+        <p class="text-sm text-muted mb-16">Enter your account email and we'll send a reset code.</p>
+        <div class="field"><label>Email</label><input class="input" type="email" placeholder="you@example.com" /></div>
+        <button class="btn btn-primary btn-block" data-goto-otp="1">Send reset code</button>
+      </div>
+
+      <!-- OTP -->
+      <div id="authOtp" class="hidden">
+        <h3 class="mb-8">Verify your email</h3>
+        <p class="text-sm text-muted mb-16">Enter the 6-digit code we sent to your email.</p>
+        <div class="otp-row mb-16">
+          <input class="input" maxlength="1" /><input class="input" maxlength="1" /><input class="input" maxlength="1" />
+          <input class="input" maxlength="1" /><input class="input" maxlength="1" /><input class="input" maxlength="1" />
+        </div>
+        <button class="btn btn-primary btn-block" id="otpBtn">Verify</button>
+        <p class="text-sm text-muted mt-16" style="text-align:center">Didn't get a code? <a style="color:var(--blue); font-weight:600;">Resend</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================= DASHBOARD ============================= -->
+<main id="page-dashboard" class="page-view">
+  <div class="dash-shell">
+    <aside class="dash-sidebar">
+      <button class="dash-nav active" data-dash="overview">🏠 Overview</button>
+      <button class="dash-nav" data-dash="reminders">⏰ Reminders</button>
+      <button class="dash-nav" data-dash="allergies">⚠️ Allergy Checker</button>
+      <button class="dash-nav" data-dash="report">🚩 Report Fake Medicine</button>
+      <button class="dash-nav" data-dash="compare">⚖️ Compare Medicines</button>
+      <button class="dash-nav" data-dash="sideeffects">🩺 Side Effect Checker</button>
+      <button class="dash-nav" data-dash="scanner">📷 Barcode Scanner</button>
+      <button class="dash-nav" data-dash="admin">🛠️ Admin Panel</button>
+    </aside>
+    <div class="dash-main">
+      <div id="dashOverview" class="dash-panel">
+        <div class="welcome-banner">
+          <h2 id="dashWelcomeUser">Welcome back, Aditi 👋</h2>
+          <p id="dashWelcomeReminders">You have 2 medicine reminders today and 1 unread health alert.</p>
+          <div style="max-width:280px">
+            <div class="flex justify-between text-sm" style="color:#e3ecff"><span>Profile completion</span><span>80%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+        <div class="grid grid-3 mb-24">
+          <div class="card card-pad">
+            <h3 class="mb-8 text-sm" style="text-transform:uppercase; color:var(--muted); letter-spacing:.04em;">Recent searches</h3>
+            <div id="recentSearches"></div>
+          </div>
+          <div class="card card-pad">
+            <h3 class="mb-8 text-sm" style="text-transform:uppercase; color:var(--muted); letter-spacing:.04em;">Today's reminders</h3>
+            <div id="dashReminderPreview"></div>
+          </div>
+          <div class="card card-pad">
+            <h3 class="mb-8 text-sm" style="text-transform:uppercase; color:var(--muted); letter-spacing:.04em;">Notifications</h3>
+            <div id="notifList"></div>
+          </div>
+        </div>
+        <div class="card card-pad">
+          <div class="flex justify-between items-center mb-16">
+            <h3>Health alerts</h3>
+            <span class="severity-badge sev-moderate">1 active</span>
+          </div>
+          <div class="flex gap-16 items-center" style="background:#fff4e0; padding:16px; border-radius:12px;">
+            <span style="font-size:22px">⚠️</span>
+            <p class="text-sm">Your saved medicine <strong>Aspirin 75mg</strong> (batch ASP-2022-1190) matches a batch flagged as expired-but-still-listed. Check Verification for details.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashReminders" class="dash-panel hidden">
+        <div class="flex justify-between items-center mb-24">
+          <h2 style="font-size:22px">Medicine reminders</h2>
+          <button class="btn btn-primary btn-sm" id="addReminderBtn">+ Add reminder</button>
+        </div>
+        <div id="reminderList" class="grid grid-2"></div>
+      </div>
+
+      <div id="dashAllergies" class="dash-panel hidden">
+        <h2 style="font-size:22px" class="mb-24">Allergy profile</h2>
+        <div class="card card-pad mb-24">
+          <p class="text-sm text-muted mb-16">Select known allergies. We'll warn you if a searched medicine conflicts with any of these.</p>
+          <div class="flex flex-wrap gap-8" id="allergyChips">
+            <button class="tag-chip" data-allergy="Penicillin">Penicillin</button>
+            <button class="tag-chip" data-allergy="Sulfa">Sulfa drugs</button>
+            <button class="tag-chip" data-allergy="NSAIDs">NSAIDs</button>
+            <button class="tag-chip" data-allergy="Latex">Latex</button>
+            <button class="tag-chip" data-allergy="Peanuts">Peanuts (food)</button>
+            <button class="tag-chip" data-allergy="Shellfish">Shellfish (food)</button>
+          </div>
+        </div>
+        <div class="card card-pad" id="allergyWarningBox"></div>
+      </div>
+
+      <div id="dashReport" class="dash-panel hidden">
+        <h2 style="font-size:22px" class="mb-24">Report a fake medicine</h2>
+        <form class="card card-pad" id="reportForm" style="max-width:560px">
+          <div class="field"><label>Medicine name</label><input class="input" id="reportName" required placeholder="e.g. Amoxicillin 500mg" /></div>
+          <div class="field"><label>Batch number</label><input class="input mono" id="reportBatch" placeholder="e.g. AMX-2024-7731" /></div>
+          <div class="field"><label>Manufacturer (if known)</label><input class="input" id="reportManufacturer" placeholder="e.g. Cipla Ltd." /></div>
+          <div class="field"><label>Location purchased</label><input class="input" id="reportLocation" placeholder="City / pharmacy name" /></div>
+          <div class="field"><label>Upload photo</label><input class="input" id="reportPhoto" type="file" accept="image/*" /></div>
+          <div class="field"><label>Description</label><textarea class="input" id="reportDescription" placeholder="What made you suspicious — packaging, taste, price?"></textarea></div>
+          <button class="btn btn-emerald btn-block" type="submit">Submit report to admin</button>
+        </form>
+      </div>
+
+      <div id="dashCompare" class="dash-panel hidden">
+        <h2 style="font-size:22px" class="mb-24">Compare medicines</h2>
+        <div class="grid grid-2 mb-24" style="max-width:640px">
+          <select class="input" id="compareA"></select>
+          <select class="input" id="compareB"></select>
+        </div>
+        <div id="compareTableWrap"></div>
+      </div>
+
+      <div id="dashSideeffects" class="dash-panel hidden">
+        <h2 style="font-size:22px" class="mb-24">Side effect checker</h2>
+        <div class="card card-pad mb-24" style="max-width:640px">
+          <div class="field">
+            <label>Select medicine</label>
+            <select class="input" id="sideEffectMed"></select>
+          </div>
+          <div class="field">
+            <label>Select symptoms you're experiencing</label>
+            <div class="flex flex-wrap gap-8" id="symptomChips">
+              <button class="tag-chip" data-symptom="nausea">Nausea</button>
+              <button class="tag-chip" data-symptom="rash">Rash</button>
+              <button class="tag-chip" data-symptom="dizziness">Dizziness</button>
+              <button class="tag-chip" data-symptom="swelling">Swelling / breathing difficulty</button>
+              <button class="tag-chip" data-symptom="bruising">Unusual bruising</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="checkSideEffectBtn">Analyze</button>
+        </div>
+        <div id="sideEffectResult"></div>
+      </div>
+
+      <div id="dashScanner" class="dash-panel hidden">
+        <h2 style="font-size:22px" class="mb-24">Barcode / QR scanner</h2>
+        <div class="card card-pad" style="max-width:480px; text-align:center;">
+          <div style="aspect-ratio:1; background:var(--bg-gray); border:2px dashed var(--border); border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; position:relative; overflow:hidden;">
+            <div id="scanLine" style="position:absolute; left:0; right:0; height:2px; background:var(--emerald); box-shadow:0 0 12px var(--emerald);"></div>
+            <span style="font-size:48px">📷</span>
+          </div>
+          <p class="text-sm text-muted mb-16">Point your camera at the medicine's QR or barcode. (Demo: click below to simulate a scan.)</p>
+          <button class="btn btn-primary btn-block" id="simulateScanBtn">Simulate scan</button>
+        </div>
+        <div id="scanResult" class="mt-24"></div>
+      </div>
+
+      <div id="dashAdmin" class="dash-panel hidden">
+        <h2 style="font-size:22px" class="mb-24">Admin panel</h2>
+        <div class="grid grid-4 mb-24">
+          <div class="card card-pad stat-block"><div class="stat-num" style="font-size:26px">12,400</div><div class="stat-label">Medicines</div></div>
+          <div class="card card-pad stat-block"><div class="stat-num" style="font-size:26px">64,200</div><div class="stat-label">Users</div></div>
+          <div class="card card-pad stat-block"><div class="stat-num" style="font-size:26px">312</div><div class="stat-label">Reports (30d)</div></div>
+          <div class="card card-pad stat-block"><div class="stat-num" style="font-size:26px">98.2%</div><div class="stat-label">Uptime</div></div>
+        </div>
+        <div class="grid grid-2 mb-24">
+          <div class="card card-pad"><h3 class="mb-16 text-sm" style="text-transform:uppercase;color:var(--muted)">Most searched medicines</h3><canvas id="chartSearched" height="220"></canvas></div>
+          <div class="card card-pad"><h3 class="mb-16 text-sm" style="text-transform:uppercase;color:var(--muted)">Counterfeit reports / month</h3><canvas id="chartCounterfeit" height="220"></canvas></div>
+        </div>
+        <div class="card card-pad">
+          <h3 class="mb-16">Verification requests queue</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Batch</th><th>Medicine</th><th>Manufacturer</th><th>Status</th><th>Risk</th></tr></thead>
+              <tbody id="adminQueueBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================= MEDICINE SEARCH ============================= -->
+<main id="page-search" class="page-view">
+  <section class="page-section" style="padding-top:48px">
+    <div class="container">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">Module 1</span>
+        <h2>Medicine search</h2>
+        <p>Search by medicine name, brand, generic name, manufacturer, or drug class.</p>
+      </div>
+      <div class="card card-pad mb-32">
+        <div class="input-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8896a5" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input class="input" id="searchInput" placeholder="Search Amoxicillin, Cipla, NSAID, Ibuprofen…" />
+        </div>
+        <div class="flex flex-wrap gap-8 mt-16" id="searchSuggestions"></div>
+      </div>
+      <div id="searchResults" class="grid grid-3"></div>
+      <div id="medicineDetailWrap" class="mt-24"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= INTERACTION CHECKER ============================= -->
+<main id="page-interactions" class="page-view">
+  <section class="page-section" style="padding-top:48px">
+    <div class="container">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">Module 2</span>
+        <h2>AI drug interaction checker</h2>
+        <p>Add up to 4 medicines to check for dangerous combinations, with clinical reasoning and safer alternatives.</p>
+      </div>
+      <div class="card card-pad mb-24">
+        <div class="grid grid-4" id="interactionSlots"></div>
+        <button class="btn btn-primary mt-24" id="checkInteractionBtn">Analyze interactions</button>
+      </div>
+      <div id="interactionResults"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= VERIFICATION ============================= -->
+<main id="page-verify" class="page-view">
+  <section class="page-section" style="padding-top:48px">
+    <div class="container">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">Module 3</span>
+        <h2>Fake medicine verification</h2>
+        <p>Search by medicine name, batch number, manufacturer, or expiry to check authenticity.</p>
+      </div>
+      <div class="card card-pad mb-32">
+        <div class="grid grid-2">
+          <div class="field" style="margin-bottom:0">
+            <label>Batch number</label>
+            <input class="input mono" id="verifyBatchInput" placeholder="e.g. AMX-2024-7731" />
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Or medicine name</label>
+            <input class="input" id="verifyNameInput" placeholder="e.g. Warfarin 5mg" />
+          </div>
+        </div>
+        <button class="btn btn-primary mt-24" id="verifyBtn">Verify medicine</button>
+        <button class="btn btn-ghost mt-24" data-dash-jump="scanner">📷 Scan QR / Barcode instead</button>
+      </div>
+      <div id="verifyResult"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= CHATBOT ============================= -->
+<main id="page-chatbot" class="page-view">
+  <section class="page-section" style="padding-top:48px">
+    <div class="container">
+      <div class="section-head" style="max-width:100%">
+        <span class="kicker">Module 6</span>
+        <h2>AI medical assistant</h2>
+        <p>Ask about medicine information, interactions, dosage basics, storage, or missed-dose guidance.</p>
+      </div>
+      <div class="chat-shell">
+        <div class="chat-head">
+          <div class="brand-mark" style="width:36px;height:36px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="white"/></svg></div>
+          <div><div class="fw-700">PharmaShield Assistant</div><div class="text-sm text-muted">Online</div></div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-disclaimer">This information is educational and not a substitute for professional medical advice.</div>
+        <div class="chat-input-row">
+          <input class="input" id="chatInput" placeholder="Ask about a medicine, interaction, or dosage…" />
+          <button class="btn btn-primary" id="chatSendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================= FOOTER (shown on all marketing pages) ============================= -->
+<div id="disclaimerStrip" class="disclaimer-strip">PharmaShield AI provides educational information only and is not a substitute for professional medical advice, diagnosis, or treatment.</div>
+<footer>
+  <div class="container grid grid-4">
+    <div>
+      <div class="brand" style="color:#fff; margin-bottom:12px;">
+        <span class="brand-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5z" fill="white"/></svg></span>
+        PharmaShield AI
+      </div>
+      <p style="color:#7d8ea3; font-size:13.5px;">AI-powered medication safety and counterfeit medicine detection.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a data-nav="search">Medicine Search</a>
+      <a data-nav="interactions">Interaction Checker</a>
+      <a data-nav="verify">Verification</a>
+      <a data-nav="chatbot">AI Assistant</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a data-nav="about">About</a>
+      <a data-nav="contact">Contact</a>
+      <a href="#">Support</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Medical Disclaimer</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 PharmaShield AI. All rights reserved.</span>
+    <span>Built for educational & demonstration purposes.</span>
+  </div>
+</footer>
+
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
